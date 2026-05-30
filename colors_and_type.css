@@ -1,0 +1,400 @@
+/* ============================================================
+   AIRA ACADEMY — DESIGN TOKENS · v2.0 (May 2026)
+   ============================================================
+   Premium executive education in AI. Brand position: McKinsey ×
+   Silicon Valley. Sophisticated, forward-thinking, trustworthy,
+   exclusive. Audience: C-suite, directors, senior managers.
+
+   Drop-in:  <link rel="stylesheet" href="colors_and_type.css">
+
+   This v2.0 supersedes the warm/teal v1.0 informed by Silvana's
+   original style-guide.txt. Reference materials kept at
+   reference/style-guide.txt for historical context — but production
+   work should follow these tokens.
+
+   Fonts loaded from Google Fonts (license-clean):
+   - Fraunces (display, serif)        — authoritative headlines
+   - Inter Tight (sans, body + UI)    — neo-grotesque, tight tracking
+   - JetBrains Mono (mono)            — prompts, code, data
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600;9..144,700&family=Inter+Tight:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+:root {
+  /* ──────────────────────────────────────────────────────
+     COLOR — BRAND
+     ────────────────────────────────────────────────────── */
+
+  /* Foundation — deep blacks & navys (the air the brand breathes in) */
+  --aira-ink:        #050608;   /* near-black, the floor              */
+  --aira-onyx:       #0a0d12;   /* primary dark surface              */
+  --aira-graphite:   #11151c;   /* secondary dark surface           */
+  --aira-navy:       #182230;   /* tertiary dark surface · cards    */
+  --aira-slate:      #2a3442;   /* dividers · 1px borders on dark   */
+  --aira-fog:        #4a5666;   /* muted body text on dark          */
+  --aira-mist:       #8a96a8;   /* tertiary text on dark            */
+
+  /* Accent — electric blue, the only saturated color in the system */
+  --aira-electric:    #4d8eff;  /* primary accent · links · CTA bg  */
+  --aira-electric-hi: #7eaaff;  /* hover state                      */
+  --aira-electric-lo: #2c5fbf;  /* pressed state                    */
+  --aira-electric-glow: rgba(77, 142, 255, 0.32);
+
+  /* Accent — gold, the secondary accent. Used sparingly: numerals,
+     awards, exclusive-tier markers, signature elements. NEVER on CTAs
+     (electric blue owns CTAs) and never alongside electric blue in
+     the same component. Pick one accent per surface. */
+  --aira-gold:       #c8a96a;
+  --aira-gold-hi:    #d9bd83;
+  --aira-gold-lo:    #9c844f;
+
+  /* Light surfaces — a paper-white system for printed materials,
+     dossiers, and long-read reports. Most digital surfaces are dark. */
+  --aira-paper:      #f7f5f0;   /* warm off-white · executive paper */
+  --aira-bone:       #ece8df;   /* secondary paper                  */
+  --aira-charcoal:   #1a1d24;   /* body text on paper               */
+
+  /* Semantic — restrained. No bright "success green." */
+  --aira-positive:   #5b8f7a;   /* muted sage                       */
+  --aira-caution:    #b8923f;   /* darkened gold variant            */
+  --aira-critical:   #9b3b3b;   /* bordeaux                         */
+
+  /* Background tokens (semantic) */
+  --bg-canvas:       var(--aira-onyx);    /* default page background  */
+  --bg-elevated:     var(--aira-navy);    /* card on dark canvas      */
+  --bg-recessed:     var(--aira-ink);     /* well, modal scrim        */
+  --bg-paper:        var(--aira-paper);   /* light reading surface    */
+
+  /* Foreground tokens (semantic) */
+  --fg-primary:      #f4f6fa;   /* primary text on dark              */
+  --fg-secondary:    #c5cdda;   /* secondary text on dark            */
+  --fg-muted:        var(--aira-mist);
+  --fg-accent:       var(--aira-electric);
+  --fg-on-paper:     var(--aira-charcoal);
+
+  /* Borders */
+  --border-hair:     1px solid rgba(255, 255, 255, 0.06);
+  --border-soft:     1px solid rgba(255, 255, 255, 0.10);
+  --border-strong:   1px solid rgba(255, 255, 255, 0.18);
+  --border-electric: 1px solid var(--aira-electric);
+  --border-gold:     1px solid var(--aira-gold);
+  --border-on-paper: 1px solid rgba(0, 0, 0, 0.10);
+
+
+  /* ──────────────────────────────────────────────────────
+     TYPOGRAPHY
+     ────────────────────────────────────────────────────── */
+
+  /* Families */
+  --font-display:    "Fraunces", "Times New Roman", Georgia, serif;
+  --font-sans:       "Inter Tight", -apple-system, BlinkMacSystemFont,
+                     "Helvetica Neue", Arial, sans-serif;
+  --font-mono:       "JetBrains Mono", "Menlo", "Monaco", monospace;
+
+  /* Weights — restrained scale; we don't go heavier than 600 unless display */
+  --w-light:         300;
+  --w-regular:       400;
+  --w-medium:        500;
+  --w-semibold:      600;
+  --w-bold:          700;
+
+  /* Display sizes — for hero & section breaks (Fraunces serif) */
+  --t-display-xl:    96px;   /* hero hero                          */
+  --t-display-lg:    72px;   /* section hero                       */
+  --t-display-md:    56px;   /* page heading                       */
+  --t-display-sm:    40px;   /* card hero                          */
+
+  /* Functional sizes — Inter Tight */
+  --t-h1:            40px;
+  --t-h2:            30px;
+  --t-h3:            22px;
+  --t-h4:            18px;
+  --t-body-lg:       18px;
+  --t-body:          16px;
+  --t-body-sm:       14px;
+  --t-caption:       13px;
+  --t-eyebrow:       12px;   /* uppercase, tracked                  */
+  --t-meta:          11px;
+
+  /* Line heights */
+  --lh-display:      1.05;
+  --lh-tight:        1.15;
+  --lh-snug:         1.30;
+  --lh-relaxed:      1.55;
+  --lh-loose:        1.70;
+
+  /* Tracking */
+  --ls-display:      -0.03em;  /* tight on Fraunces display          */
+  --ls-tight:        -0.015em; /* tight on Inter Tight headings      */
+  --ls-normal:       0em;
+  --ls-eyebrow:      0.18em;   /* generous tracking on UPPERCASE     */
+  --ls-meta:         0.10em;
+
+
+  /* ──────────────────────────────────────────────────────
+     SPACING — 4px base, named for usage
+     ────────────────────────────────────────────────────── */
+  --s-1:    4px;
+  --s-2:    8px;
+  --s-3:    12px;
+  --s-4:    16px;
+  --s-5:    20px;
+  --s-6:    24px;
+  --s-8:    32px;
+  --s-10:   40px;
+  --s-12:   48px;
+  --s-16:   64px;
+  --s-20:   80px;
+  --s-24:   96px;
+  --s-32:  128px;
+  --s-40:  160px;
+
+
+  /* ──────────────────────────────────────────────────────
+     RADII — restrained. Premium = less curvature.
+     ────────────────────────────────────────────────────── */
+  --r-none:    0px;
+  --r-xs:      2px;
+  --r-sm:      4px;
+  --r-md:      6px;
+  --r-lg:      10px;
+  --r-xl:      14px;
+  --r-pill:    999px;
+  --r-circle:  50%;
+
+
+  /* ──────────────────────────────────────────────────────
+     SHADOWS & ELEVATION
+     Dark surfaces don't need cast shadows for elevation —
+     they use light. Lift = a thin top hairline + an inner
+     gradient. We provide both ink-cast (for paper) and
+     light-cast (for dark surfaces).
+     ────────────────────────────────────────────────────── */
+
+  /* Ink-cast — for paper surfaces */
+  --sh-ink-1:  0 1px 2px rgba(5, 6, 8, 0.05);
+  --sh-ink-2:  0 4px 12px rgba(5, 6, 8, 0.08);
+  --sh-ink-3:  0 12px 32px rgba(5, 6, 8, 0.14);
+
+  /* Light-cast — for dark surfaces (subtle inner glow) */
+  --sh-glow-electric: 0 0 0 1px rgba(77, 142, 255, 0.4),
+                      0 8px 32px rgba(77, 142, 255, 0.18);
+  --sh-glow-gold:     0 0 0 1px rgba(200, 169, 106, 0.4),
+                      0 8px 32px rgba(200, 169, 106, 0.14);
+
+  /* Top-edge hairline (faux ambient light from above) */
+  --sh-hairline-top:  inset 0 1px 0 rgba(255, 255, 255, 0.06);
+
+
+  /* ──────────────────────────────────────────────────────
+     GRADIENTS — used VERY sparingly. Two cases only:
+       1. Hero backdrop (vignette — not "rainbow")
+       2. Electric accent on CTA / metric numerals
+     ────────────────────────────────────────────────────── */
+
+  --grad-vignette:    radial-gradient(ellipse 80% 60% at 50% 0%,
+                        rgba(77, 142, 255, 0.10) 0%,
+                        transparent 70%),
+                      var(--aira-onyx);
+
+  --grad-electric:    linear-gradient(180deg,
+                        var(--aira-electric-hi) 0%,
+                        var(--aira-electric)    100%);
+
+  --grad-gold-numeral: linear-gradient(180deg,
+                        var(--aira-gold-hi)  0%,
+                        var(--aira-gold)     100%);
+
+
+  /* ──────────────────────────────────────────────────────
+     EASING & MOTION
+     Slower, more considered than v1. McKinsey doesn't bounce.
+     ────────────────────────────────────────────────────── */
+  --ease-standard:   cubic-bezier(0.4, 0.0, 0.2, 1);
+  --ease-emphasized: cubic-bezier(0.2, 0.0, 0.0, 1);
+  --dur-fast:        160ms;
+  --dur-base:        260ms;
+  --dur-slow:        420ms;
+
+
+  /* ──────────────────────────────────────────────────────
+     LAYOUT
+     ────────────────────────────────────────────────────── */
+  --container:       1240px;   /* max content width on web         */
+  --container-narrow: 880px;   /* long-form reading width          */
+  --gutter-d:        80px;     /* desktop gutter                   */
+  --gutter-m:        24px;     /* mobile gutter                    */
+}
+
+
+/* ============================================================
+   BASE — typography defaults
+   ============================================================ */
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: var(--t-body);
+  line-height: var(--lh-relaxed);
+  color: var(--fg-primary);
+  background: var(--bg-canvas);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Headings inherit color so dark/light surfaces both work */
+h1, h2, h3, h4, h5, h6 {
+  margin: 0;
+  color: inherit;
+  font-family: var(--font-sans);
+  font-weight: var(--w-semibold);
+  letter-spacing: var(--ls-tight);
+  line-height: var(--lh-tight);
+}
+
+h1, .h1 { font-size: var(--t-h1); }
+h2, .h2 { font-size: var(--t-h2); }
+h3, .h3 { font-size: var(--t-h3); }
+h4, .h4 { font-size: var(--t-h4); }
+
+p {
+  margin: 0;
+  color: inherit;
+  line-height: var(--lh-relaxed);
+}
+
+/* Display headings — opt-in via class, NEVER as the default for h1 */
+.display, .display-xl, .display-lg, .display-md, .display-sm {
+  font-family: var(--font-display);
+  font-weight: var(--w-regular);     /* Fraunces looks best at 400 */
+  letter-spacing: var(--ls-display);
+  line-height: var(--lh-display);
+  font-variation-settings: "opsz" 100, "SOFT" 100;
+}
+.display-xl { font-size: var(--t-display-xl); }
+.display-lg { font-size: var(--t-display-lg); }
+.display-md { font-size: var(--t-display-md); }
+.display-sm { font-size: var(--t-display-sm); }
+
+/* Eyebrow — uppercase, tracked, blue or gold, ALWAYS small */
+.eyebrow {
+  font-family: var(--font-sans);
+  font-size: var(--t-eyebrow);
+  font-weight: var(--w-semibold);
+  letter-spacing: var(--ls-eyebrow);
+  text-transform: uppercase;
+  color: var(--aira-electric);
+}
+.eyebrow.gold { color: var(--aira-gold); }
+
+.lead {
+  font-size: var(--t-body-lg);
+  line-height: var(--lh-relaxed);
+  color: var(--fg-secondary);
+}
+
+.caption {
+  font-size: var(--t-caption);
+  color: var(--fg-muted);
+}
+
+.meta {
+  font-family: var(--font-sans);
+  font-size: var(--t-meta);
+  font-weight: var(--w-medium);
+  letter-spacing: var(--ls-meta);
+  text-transform: uppercase;
+  color: var(--fg-muted);
+}
+
+code, .mono, pre {
+  font-family: var(--font-mono);
+  font-size: 0.94em;
+  font-weight: var(--w-medium);
+}
+
+a {
+  color: var(--aira-electric);
+  text-decoration: none;
+  transition: color var(--dur-fast) var(--ease-standard);
+}
+a:hover { color: var(--aira-electric-hi); }
+
+
+/* ============================================================
+   CORE COMPONENT RECIPES
+   See preview/ folder for live specimens.
+   ============================================================ */
+
+/* CTA — primary "Book a session" button. Solid electric, no glow
+   at rest; subtle glow on hover. */
+.aira-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  padding: 14px 28px;
+  background: var(--aira-electric);
+  color: #ffffff;
+  font-family: var(--font-sans);
+  font-size: var(--t-body);
+  font-weight: var(--w-semibold);
+  letter-spacing: var(--ls-tight);
+  border: 0;
+  border-radius: var(--r-md);
+  cursor: pointer;
+  transition: background var(--dur-base) var(--ease-standard),
+              box-shadow var(--dur-base) var(--ease-standard),
+              transform var(--dur-fast) var(--ease-standard);
+}
+.aira-cta:hover {
+  background: var(--aira-electric-hi);
+  box-shadow: 0 8px 24px var(--aira-electric-glow);
+}
+.aira-cta:active { transform: translateY(1px); }
+
+/* Secondary — outlined, monochrome */
+.aira-cta-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  padding: 13px 27px;
+  background: transparent;
+  color: var(--fg-primary);
+  font-family: var(--font-sans);
+  font-size: var(--t-body);
+  font-weight: var(--w-semibold);
+  border: 1px solid rgba(255,255,255,0.20);
+  border-radius: var(--r-md);
+  cursor: pointer;
+  transition: border-color var(--dur-base) var(--ease-standard),
+              background var(--dur-base) var(--ease-standard);
+}
+.aira-cta-ghost:hover {
+  border-color: rgba(255,255,255,0.40);
+  background: rgba(255,255,255,0.02);
+}
+
+/* Card — the canonical container on dark canvas */
+.aira-card {
+  background: var(--bg-elevated);
+  border: var(--border-soft);
+  border-radius: var(--r-lg);
+  padding: var(--s-8);
+  box-shadow: var(--sh-hairline-top);
+  transition: border-color var(--dur-base) var(--ease-standard),
+              transform var(--dur-base) var(--ease-standard);
+}
+.aira-card:hover {
+  border-color: rgba(255,255,255,0.16);
+  transform: translateY(-2px);
+}
+
+/* Divider — barely-there hairline */
+.aira-rule {
+  border: 0;
+  height: 1px;
+  background: rgba(255,255,255,0.08);
+  margin: var(--s-8) 0;
+}

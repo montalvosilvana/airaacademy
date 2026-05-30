@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>AIRA Academy · Creadores del futuro con IA</title>
+<meta name="description" content="AIRA Academy — el ecosistema de formación en inteligencia artificial aplicada para hispanohablantes. Más de 600 profesionales formados. Guayaquil, Ecuador." />
+<link rel="stylesheet" href="colors_and_type.css" />
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+<script src="image-slot.js"></script>
+<style>
+  :root { --cta-link: "https://nas.com/aira-3/forms/upskilling-corporativo-en-ia-con-aira-academy"; }
+
+  html { scroll-behavior: smooth; }
+  body { background: var(--aira-onyx); overflow-x: hidden; }
+  ::selection { background: rgba(77,142,255,0.30); color: #fff; }
+
+  .wrap { max-width: var(--container); margin: 0 auto; padding-left: var(--gutter-d); padding-right: var(--gutter-d); }
+  @media (max-width: 760px){ .wrap { padding-left: var(--gutter-m); padding-right: var(--gutter-m); } }
+
+  /* ---------- entrance / scroll reveal ---------- */
+  .reveal { opacity: 0; transform: translateY(22px); transition: opacity 700ms var(--ease-emphasized), transform 700ms var(--ease-emphasized); }
+  .reveal.in { opacity: 1; transform: none; }
+  .reveal.d1 { transition-delay: 80ms; }
+  .reveal.d2 { transition-delay: 160ms; }
+  .reveal.d3 { transition-delay: 240ms; }
+  .reveal.d4 { transition-delay: 320ms; }
+  @media (prefers-reduced-motion: reduce){ .reveal { opacity:1; transform:none; transition:none; } }
+
+  /* ---------- logo ---------- */
+  .logo { display: inline-flex; align-items: center; gap: 11px; text-decoration: none; }
+  .logo svg { display: block; }
+  .logo .word { font-family: var(--font-sans); font-weight: var(--w-bold); font-size: 20px; letter-spacing: 0.16em; color: var(--fg-primary); line-height: 1; }
+  .logo .word small { display:block; font-size: 8.5px; font-weight: var(--w-semibold); letter-spacing: 0.42em; color: var(--aira-mist); margin-top: 4px; }
+
+  /* ---------- header ---------- */
+  header.nav { position: sticky; top: 0; z-index: 50; background: rgba(10,13,18,0.72); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid rgba(255,255,255,0); transition: border-color var(--dur-base), background var(--dur-base); }
+  header.nav.scrolled { border-bottom: 1px solid rgba(255,255,255,0.07); }
+  .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 74px; }
+  .nav-links { display: flex; align-items: center; gap: 34px; }
+  .nav-links a { font-family: var(--font-sans); font-size: 14px; font-weight: var(--w-medium); color: var(--fg-secondary); letter-spacing: -0.01em; position: relative; }
+  .nav-links a::after { content:""; position:absolute; left:0; right:0; bottom:-6px; height:1px; background: var(--aira-electric); transform: scaleX(0); transform-origin:left; transition: transform var(--dur-base) var(--ease-standard); }
+  .nav-links a:hover { color: var(--fg-primary); }
+  .nav-links a:hover::after { transform: scaleX(1); }
+  .nav-cta { display:inline-flex; align-items:center; gap:8px; white-space:nowrap; padding-top:12px; padding-bottom:12px; }
+  .nav-right { display:flex; align-items:center; gap: 30px; }
+  .burger { display:none; background:none; border:0; color:var(--fg-primary); cursor:pointer; padding:6px; }
+  @media (max-width: 940px){
+    .nav-links { display:none; }
+    .nav-right .aira-cta { display:none; }
+    .burger { display:block; }
+  }
+  /* mobile menu */
+  .m-menu { position: fixed; inset: 74px 0 auto 0; background: var(--aira-graphite); border-bottom:1px solid rgba(255,255,255,0.08); z-index:49; padding: 18px var(--gutter-m) 30px; transform: translateY(-12px); opacity:0; pointer-events:none; transition: opacity var(--dur-base), transform var(--dur-base); }
+  .m-menu.open { opacity:1; transform:none; pointer-events:auto; }
+  .m-menu a { display:block; padding:14px 0; font-size:18px; color:var(--fg-secondary); border-bottom:1px solid rgba(255,255,255,0.06); }
+  .m-menu .aira-cta { width:100%; justify-content:center; margin-top:18px; }
+
+  /* ---------- hero ---------- */
+  .hero { position: relative; background: var(--grad-vignette); overflow: hidden; }
+  .hero-grid { display:grid; grid-template-columns: 1.08fr 0.92fr; gap: 56px; align-items: center; padding: clamp(56px, 9vw, 116px) 0 clamp(48px,7vw,92px); }
+  @media (max-width: 940px){ .hero-grid { grid-template-columns: 1fr; gap: 40px; padding-top: 56px; } }
+  .hero h1 { font-family: var(--font-display); font-weight: var(--w-regular); font-size: clamp(40px, 6.2vw, 86px); line-height: 1.02; letter-spacing: -0.03em; color: var(--fg-primary); margin: 18px 0 26px; text-wrap: balance; }
+  .hero h1 em { font-style: italic; background-image: linear-gradient(transparent 68%, rgba(77,142,255,0.38) 68%); background-repeat:no-repeat; }
+  .hero .lead { max-width: 560px; color: var(--fg-secondary); }
+  .hero-ctas { display:flex; flex-wrap:wrap; gap: 14px; margin-top: 34px; }
+  .hero-stats { display:flex; gap: 0; margin-top: 52px; max-width: 600px; border-top:1px solid rgba(255,255,255,0.09); padding-top: 26px; }
+  .hstat { padding: 0 30px; border-left: 1px solid rgba(255,255,255,0.09); }
+  .hstat:first-child { padding-left:0; border-left:0; }
+  .hstat .num { font-family: var(--font-display); font-weight: var(--w-regular); font-size: clamp(34px,5vw,52px); line-height:1; letter-spacing:-0.03em; background: var(--grad-electric); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .hstat .num.gold { background: var(--grad-gold-numeral); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .hstat .lab { font-size:11px; font-weight:var(--w-semibold); letter-spacing:0.15em; text-transform:uppercase; color:var(--fg-muted); margin-top:11px; line-height:1.4; }
+
+  /* hero visual */
+  .hero-visual { position: relative; aspect-ratio: 4/5; min-height: 380px; }
+  .hero-visual image-slot { position:absolute; inset:0; width:100%; height:100%; filter: grayscale(1) contrast(1.05) brightness(0.82); }
+  .hero-visual .duo { position:absolute; inset:0; border-radius: var(--r-xl); pointer-events:none; mix-blend-mode: screen; background: linear-gradient(180deg, rgba(77,142,255,0.18), rgba(20,30,50,0.05) 60%); }
+  .hero-visual .frame { position:absolute; inset:0; border:1px solid rgba(255,255,255,0.10); border-radius: var(--r-xl); pointer-events:none; }
+  .hero-badge { position:absolute; left: 18px; bottom: 18px; right: 18px; display:flex; align-items:center; gap:12px; background: rgba(10,13,18,0.62); backdrop-filter: blur(10px); border:1px solid rgba(255,255,255,0.10); border-radius: var(--r-md); padding: 13px 16px; }
+  .hero-badge .dot { width:9px; height:9px; border-radius:50%; background: var(--aira-electric); box-shadow: 0 0 0 0 rgba(77,142,255,0.55); animation: pulse 2.4s var(--ease-standard) infinite; flex:none; }
+  .hero-badge span { font-family: var(--font-sans); font-size: 13px; font-weight:var(--w-medium); color: var(--fg-secondary); letter-spacing:-0.01em; }
+  .hero-badge b { color: var(--fg-primary); font-weight: var(--w-semibold); }
+  @keyframes pulse { 0%{ box-shadow:0 0 0 0 rgba(77,142,255,0.5);} 70%{ box-shadow:0 0 0 11px rgba(77,142,255,0);} 100%{ box-shadow:0 0 0 0 rgba(77,142,255,0);} }
+  /* floating beacon glyph */
+  .beacon-float { position:absolute; top: -34px; right: -26px; opacity:0.9; animation: drift 9s ease-in-out infinite; }
+  @keyframes drift { 0%,100%{ transform: translateY(0);} 50%{ transform: translateY(-14px);} }
+
+  /* ---------- section scaffolding ---------- */
+  section { position: relative; }
+  .sec { padding: clamp(70px, 10vw, 128px) 0; }
+  .sec-paper { background: var(--aira-paper); color: var(--aira-charcoal); }
+  .sec-graphite { background: var(--aira-graphite); }
+  .eyebrow-row { display:flex; align-items:center; gap:14px; margin-bottom: 20px; }
+  .eyebrow-row .tick { width:30px; height:1px; background: var(--aira-electric); }
+  .sec-paper .eyebrow-row .tick { background: var(--aira-electric); }
+  .sec-head { font-family: var(--font-display); font-weight: var(--w-regular); font-size: clamp(30px, 4.6vw, 56px); line-height: 1.06; letter-spacing:-0.03em; text-wrap: balance; }
+  .sec-paper .sec-head { color: var(--aira-charcoal); }
+  .sec-sub { font-size: var(--t-body-lg); line-height: var(--lh-relaxed); color: var(--fg-secondary); max-width: 620px; margin-top: 18px; }
+  .sec-paper .sec-sub { color: #4a4f5a; }
+
+  /* ---------- clients strip ---------- */
+  .clients { padding: 46px 0 56px; background: var(--aira-graphite); border-top:1px solid rgba(255,255,255,0.06); border-bottom:1px solid rgba(255,255,255,0.06); }
+  .clients .cap { text-align:center; font-size:11px; font-weight:var(--w-semibold); letter-spacing:0.2em; text-transform:uppercase; color:var(--fg-muted); margin-bottom: 30px; }
+  .clients-grid { display:grid; grid-template-columns: repeat(6, 1fr); gap: 1px; background: rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.06); border-radius: var(--r-lg); overflow:hidden; }
+  .client { display:flex; align-items:center; justify-content:center; min-height: 86px; background: var(--aira-graphite); font-family: var(--font-sans); font-weight: var(--w-semibold); font-size: 17px; letter-spacing: 0.02em; color: var(--aira-mist); transition: color var(--dur-base), background var(--dur-base); }
+  .client:hover { color: var(--fg-primary); background: var(--aira-navy); }
+  @media (max-width: 940px){ .clients-grid { grid-template-columns: repeat(3,1fr); } }
+  @media (max-width: 520px){ .clients-grid { grid-template-columns: repeat(2,1fr); } .client{ font-size:15px; min-height:72px; } }
+
+  /* ---------- ecosistema ---------- */
+  .eco-grid { display:grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-top: 56px; }
+  @media (max-width: 860px){ .eco-grid { grid-template-columns: 1fr; } }
+  .eco-card { position:relative; border-radius: var(--r-xl); padding: 40px 38px; overflow:hidden; background:#fff; border:1px solid rgba(0,0,0,0.08); box-shadow: 0 1px 2px rgba(5,6,8,0.04); transition: transform var(--dur-base) var(--ease-standard), box-shadow var(--dur-base); }
+  .eco-card:hover { transform: translateY(-3px); box-shadow: 0 18px 40px rgba(5,6,8,0.10); }
+  .eco-card .kicker { font-size:11px; font-weight:var(--w-semibold); letter-spacing:0.18em; text-transform:uppercase; }
+  .eco-card.b .kicker { color: var(--aira-electric); }
+  .eco-card.g .kicker { color: var(--aira-gold-lo); }
+  .eco-card .accent { position:absolute; top:0; left:0; right:0; height:4px; }
+  .eco-card.b .accent { background: var(--aira-electric); }
+  .eco-card.g .accent { background: var(--aira-gold); }
+  .eco-card h3 { font-family: var(--font-display); font-weight: var(--w-regular); font-size: clamp(26px,3.4vw,38px); letter-spacing:-0.03em; line-height:1.08; color: var(--aira-charcoal); margin: 16px 0 14px; }
+  .eco-card p { color:#4a4f5a; font-size: var(--t-body); line-height: var(--lh-relaxed); max-width: 420px; }
+  .eco-card ul { list-style:none; padding:0; margin: 24px 0 0; display:flex; flex-direction:column; gap:11px; }
+  .eco-card li { display:flex; gap:11px; align-items:flex-start; font-size:14px; color: var(--aira-charcoal); }
+  .eco-card li i { margin-top:2px; flex:none; }
+  .eco-card.b li i { color: var(--aira-electric); }
+  .eco-card.g li i { color: var(--aira-gold-lo); }
+  .eco-tag { display:inline-flex; align-items:center; gap:8px; margin-top:28px; font-size:13px; font-weight:var(--w-semibold); letter-spacing:-0.01em; }
+  .eco-card.b .eco-tag { color: var(--aira-electric); }
+  .eco-card.g .eco-tag { color: var(--aira-gold-lo); }
+  .eco-figure { width:100%; aspect-ratio: 16/10; border-radius: var(--r-md); overflow:hidden; margin-bottom: 6px; }
+  .eco-figure image-slot { width:100%; height:100%; }
+  .eco-card.b .eco-figure image-slot { filter: grayscale(1) brightness(0.96) contrast(1.04); }
+
+  .eco-solo { display:grid; grid-template-columns: 1fr 1fr; gap: 48px; margin-top: 52px; align-items:center; }
+  @media (max-width: 860px){ .eco-solo { grid-template-columns:1fr; gap: 30px; } }
+  .eco-figure-lg { aspect-ratio: 4/3; border-radius: var(--r-xl); overflow:hidden; }
+  .eco-figure-lg image-slot { width:100%; height:100%; filter: grayscale(1) brightness(0.96) contrast(1.04); }
+  .eco-copy ul { list-style:none; padding:0; margin: 0 0 30px; display:flex; flex-direction:column; gap:18px; }
+  .eco-copy li { display:flex; gap:14px; align-items:flex-start; font-size:17px; line-height:1.5; color: var(--aira-charcoal); }
+  .eco-copy li i { color: var(--aira-electric); margin-top:2px; flex:none; }
+  .eco-copy li b { font-weight: var(--w-semibold); }
+  .eco-tag.b-link { color: var(--aira-electric); }
+
+  /* ---------- programas ---------- */
+  .prog-grid { display:grid; grid-template-columns: repeat(3,1fr); gap: 22px; margin-top: 56px; align-items:stretch; }
+  @media (max-width: 940px){ .prog-grid { grid-template-columns: 1fr; max-width:520px; } }
+  .prog-card { display:flex; flex-direction:column; background: var(--aira-navy); border:1px solid rgba(255,255,255,0.10); border-radius: var(--r-lg); padding: 34px 30px; box-shadow: var(--sh-hairline-top); transition: transform var(--dur-base) var(--ease-standard), border-color var(--dur-base), box-shadow var(--dur-base); }
+  .prog-card:hover { transform: translateY(-4px); border-color: rgba(255,255,255,0.20); box-shadow: var(--sh-hairline-top), 0 20px 44px rgba(0,0,0,0.4); }
+  .prog-card.feat { border-color: rgba(77,142,255,0.45); box-shadow: var(--sh-hairline-top), 0 0 0 1px rgba(77,142,255,0.18); }
+  .prog-card.feat:hover { box-shadow: var(--sh-hairline-top), 0 22px 50px rgba(77,142,255,0.16); }
+  .prog-top { display:flex; align-items:center; justify-content:space-between; }
+  .prog-step { font-family: var(--font-mono); font-size:12px; font-weight:var(--w-medium); letter-spacing:0.12em; color: var(--fg-muted); }
+  .prog-pill { font-size:10px; font-weight:var(--w-semibold); letter-spacing:0.16em; text-transform:uppercase; color: var(--aira-electric); border:1px solid rgba(77,142,255,0.4); border-radius: var(--r-pill); padding: 5px 11px; }
+  .prog-card h3 { font-family: var(--font-display); font-weight: var(--w-regular); font-size: 30px; letter-spacing:-0.03em; color: var(--fg-primary); margin: 22px 0 4px; }
+  .prog-for { font-size:13px; font-weight:var(--w-semibold); letter-spacing:0.02em; color: var(--aira-electric); margin-bottom: 16px; }
+  .prog-card > p { color: var(--fg-secondary); font-size:15px; line-height:1.6; }
+  .prog-list { list-style:none; padding:0; margin: 22px 0 28px; display:flex; flex-direction:column; gap:12px; border-top:1px solid rgba(255,255,255,0.08); padding-top: 22px; }
+  .prog-list li { display:flex; gap:11px; align-items:flex-start; font-size:14px; color: var(--fg-secondary); }
+  .prog-list li i { color: var(--aira-electric); margin-top:2px; flex:none; }
+  .prog-foot { margin-top:auto; display:flex; align-items:center; gap:9px; font-size:14px; font-weight:var(--w-semibold); color: var(--fg-primary); }
+  .prog-foot i { transition: transform var(--dur-base); }
+  .prog-card:hover .prog-foot i { transform: translateX(4px); }
+  .prog-foot { color: var(--aira-electric); }
+
+  /* ---------- metodología ---------- */
+  .method { background: var(--aira-ink); }
+  .method-grid { display:grid; grid-template-columns: 0.95fr 1.05fr; gap: 64px; align-items:center; }
+  @media (max-width: 940px){ .method-grid { grid-template-columns:1fr; gap:44px; } }
+  .method-big { font-family: var(--font-display); font-weight: var(--w-regular); font-size: clamp(120px, 18vw, 220px); line-height:0.86; letter-spacing:-0.04em; background: var(--grad-gold-numeral); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .method-big small { display:block; font-family: var(--font-sans); font-size: 14px; font-weight:var(--w-semibold); letter-spacing:0.16em; text-transform:uppercase; color: var(--aira-gold); -webkit-text-fill-color: var(--aira-gold); margin-top: 14px; }
+  .method-quote { font-family: var(--font-display); font-style:italic; font-size: clamp(22px,2.6vw,30px); line-height:1.4; color: var(--fg-primary); margin-top: 30px; letter-spacing:-0.02em; }
+  .method-steps { display:flex; flex-direction:column; gap: 4px; }
+  .mstep { display:grid; grid-template-columns: 52px 1fr; gap: 22px; padding: 26px 0; border-top:1px solid rgba(255,255,255,0.08); }
+  .mstep:last-child { border-bottom:1px solid rgba(255,255,255,0.08); }
+  .mstep .mn { font-family: var(--font-mono); font-size:13px; color: var(--aira-electric); padding-top:4px; }
+  .mstep h4 { font-family: var(--font-sans); font-weight:var(--w-semibold); font-size:19px; color: var(--fg-primary); letter-spacing:-0.01em; }
+  .mstep p { color: var(--fg-secondary); font-size:15px; line-height:1.6; margin-top:8px; max-width:520px; }
+
+  /* ---------- casos ---------- */
+  .cases-grid { display:grid; grid-template-columns: 1.5fr 1fr; gap: 22px; margin-top: 56px; }
+  @media (max-width: 940px){ .cases-grid { grid-template-columns:1fr; } }
+  .case-hero { position:relative; border-radius: var(--r-xl); overflow:hidden; min-height: 420px; display:flex; flex-direction:column; justify-content:flex-end; padding: 44px; border:1px solid rgba(255,255,255,0.10); }
+  .case-hero image-slot { position:absolute; inset:0; width:100%; height:100%; filter: grayscale(1) brightness(0.5) contrast(1.05); z-index:0; }
+  .case-hero .scrim { position:absolute; inset:0; background: linear-gradient(180deg, rgba(10,13,18,0.25) 0%, rgba(10,13,18,0.55) 55%, rgba(10,13,18,0.9) 100%); z-index:1; }
+  .case-hero .ct { position:relative; z-index:2; }
+  .case-tag { font-size:11px; font-weight:var(--w-semibold); letter-spacing:0.18em; text-transform:uppercase; color: var(--aira-gold); }
+  .case-hero .cn { font-family: var(--font-display); font-weight:var(--w-regular); font-size: clamp(72px,11vw,128px); line-height:0.9; letter-spacing:-0.04em; background: var(--grad-gold-numeral); -webkit-background-clip:text; background-clip:text; color:transparent; margin: 14px 0 6px; }
+  .case-hero h3 { font-family: var(--font-sans); font-weight:var(--w-semibold); font-size: 24px; color: var(--fg-primary); letter-spacing:-0.02em; }
+  .case-hero p { color: var(--fg-secondary); font-size:15px; line-height:1.6; margin-top: 12px; max-width: 460px; }
+  .case-side { display:flex; flex-direction:column; gap:22px; }
+  .case-mini { flex:1; background: var(--aira-navy); border:1px solid rgba(255,255,255,0.10); border-radius: var(--r-lg); padding: 28px 30px; box-shadow: var(--sh-hairline-top); display:flex; flex-direction:column; justify-content:center; transition: border-color var(--dur-base), transform var(--dur-base); }
+  .case-mini:hover { border-color: rgba(255,255,255,0.2); transform: translateY(-3px); }
+  .case-mini .cm-num { font-family: var(--font-display); font-weight:var(--w-regular); font-size: 48px; letter-spacing:-0.03em; line-height:1; background: var(--grad-electric); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .case-mini .cm-lab { color: var(--fg-secondary); font-size:15px; line-height:1.5; margin-top:10px; }
+  .case-mini.soon { align-items:flex-start; justify-content:center; }
+  .case-mini.soon .pill { font-size:10px; font-weight:var(--w-semibold); letter-spacing:0.16em; text-transform:uppercase; color: var(--fg-muted); border:1px solid rgba(255,255,255,0.14); border-radius:var(--r-pill); padding:5px 11px; }
+  .case-mini.soon p { color: var(--fg-secondary); font-size:15px; margin-top:14px; line-height:1.5; }
+
+  /* ---------- fundadoras ---------- */
+  .found-grid { display:grid; grid-template-columns: 0.85fr 1.15fr; gap: 56px; align-items:center; margin-top: 52px; }
+  @media (max-width: 940px){ .found-grid { grid-template-columns:1fr; gap:40px; } }
+  .found-photos { display:grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .found-photos figure { margin:0; }
+  .found-photos image-slot { width:100%; aspect-ratio: 3/4; filter: grayscale(1) contrast(1.04); }
+  .found-photos figcaption { margin-top: 12px; }
+  .found-photos .fname { font-family: var(--font-sans); font-weight: var(--w-semibold); font-size: 16px; color: var(--aira-charcoal); letter-spacing:-0.01em; }
+  .found-photos .frole { font-size: 12px; color: #6a7080; margin-top: 3px; }
+  .found-photos figure:nth-child(2) { margin-top: 36px; }
+  .found-body .lead-q { font-family: var(--font-display); font-style:italic; font-size: clamp(24px,3vw,34px); line-height:1.32; letter-spacing:-0.02em; color: var(--aira-charcoal); }
+  .found-body p { color:#4a4f5a; font-size: 16px; line-height: 1.7; margin-top: 22px; max-width: 540px; }
+  .found-sign { display:flex; align-items:center; gap:14px; margin-top: 30px; }
+  .found-sign .ln { width:40px; height:1px; background: rgba(0,0,0,0.2); }
+  .found-sign span { font-size:13px; font-weight:var(--w-semibold); letter-spacing:0.04em; color: var(--aira-charcoal); }
+
+  /* ---------- cierre ---------- */
+  .closer { background: var(--grad-vignette); text-align:center; }
+  .closer .wrap { display:flex; flex-direction:column; align-items:center; }
+  .closer h2 { font-family: var(--font-display); font-weight: var(--w-regular); font-size: clamp(40px, 6.5vw, 88px); line-height:1.03; letter-spacing:-0.03em; color: var(--fg-primary); text-wrap: balance; max-width: 14ch; }
+  .closer p { color: var(--fg-secondary); font-size: var(--t-body-lg); margin-top: 22px; max-width: 540px; }
+  .closer .aira-cta { margin-top: 38px; font-size: 17px; padding: 17px 34px; }
+  .closer .micro { margin-top:20px; font-size:13px; color:var(--fg-muted); }
+
+  /* ---------- footer ---------- */
+  footer.ft { background: var(--aira-graphite); border-top:1px solid rgba(255,255,255,0.07); padding: 72px 0 40px; }
+  .ft-grid { display:grid; grid-template-columns: 1.6fr 1fr 1fr 1fr; gap: 40px; }
+  @media (max-width: 860px){ .ft-grid { grid-template-columns: 1fr 1fr; gap: 36px; } }
+  @media (max-width: 520px){ .ft-grid { grid-template-columns: 1fr; } }
+  .ft-brand p { color: var(--fg-muted); font-size:14px; line-height:1.6; margin-top: 20px; max-width: 320px; }
+  .ft-col h5 { font-size:11px; font-weight:var(--w-semibold); letter-spacing:0.16em; text-transform:uppercase; color: var(--fg-muted); margin-bottom: 18px; }
+  .ft-col a, .ft-col span { display:block; color: var(--fg-secondary); font-size:14px; padding: 7px 0; }
+  .ft-col a:hover { color: var(--fg-primary); }
+  .ft-bottom { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:14px; margin-top: 56px; padding-top: 28px; border-top:1px solid rgba(255,255,255,0.07); }
+  .ft-bottom span { font-size:13px; color: var(--fg-muted); }
+  .ft-promise { font-family: var(--font-display); font-style:italic; font-size:15px; color: var(--aira-mist); }
+
+  /* ---------- chatbot ---------- */
+  .chat-fab { position: fixed; right: 24px; bottom: 24px; z-index: 90; width: 60px; height: 60px; border-radius: 50%; background: var(--aira-electric); border:0; cursor:pointer; display:flex; align-items:center; justify-content:center; box-shadow: 0 10px 30px rgba(77,142,255,0.42); transition: transform var(--dur-base) var(--ease-standard), background var(--dur-base); }
+  .chat-fab:hover { background: var(--aira-electric-hi); transform: translateY(-2px); }
+  .chat-fab i { color:#fff; width:25px; height:25px; }
+  .chat-fab .x-ic { display:none; }
+  .chat-fab.open .chat-ic { display:none; }
+  .chat-fab.open .x-ic { display:block; }
+  .chat-panel { position: fixed; right: 24px; bottom: 96px; z-index: 90; width: 384px; max-width: calc(100vw - 32px); height: 564px; max-height: calc(100vh - 132px); background: var(--aira-graphite); border:1px solid rgba(255,255,255,0.12); border-radius: var(--r-xl); box-shadow: 0 24px 70px rgba(0,0,0,0.55); display:flex; flex-direction:column; overflow:hidden; opacity:0; transform: translateY(14px) scale(0.98); pointer-events:none; transform-origin: bottom right; transition: opacity var(--dur-base) var(--ease-standard), transform var(--dur-base) var(--ease-standard); }
+  .chat-panel.open { opacity:1; transform:none; pointer-events:auto; }
+  .chat-head { display:flex; align-items:center; gap:12px; padding: 15px 18px; border-bottom:1px solid rgba(255,255,255,0.08); background: var(--aira-navy); flex:none; }
+  .chat-head .ttl { font-family:var(--font-sans); font-weight:var(--w-semibold); font-size:15px; color:var(--fg-primary); letter-spacing:-0.01em; }
+  .chat-head .st { font-size:11.5px; color: var(--aira-mist); margin-top:3px; display:flex; align-items:center; gap:6px; }
+  .chat-head .live { width:7px;height:7px;border-radius:50%;background:var(--aira-positive); }
+  .chat-body { flex:1; overflow-y:auto; padding: 18px; display:flex; flex-direction:column; gap:13px; }
+  .msg { max-width: 86%; padding: 11px 15px; font-size:14.5px; line-height:1.5; border-radius: 14px; }
+  .msg.bot { align-self:flex-start; background: var(--aira-navy); border:1px solid rgba(255,255,255,0.08); color: var(--fg-secondary); border-bottom-left-radius:4px; }
+  .msg.me { align-self:flex-end; background: var(--aira-electric); color:#fff; border-bottom-right-radius:4px; }
+  .msg a { color: inherit; text-decoration: underline; }
+  .chat-chips { display:flex; flex-wrap:wrap; gap:8px; padding: 0 18px 10px; flex:none; }
+  .chip { font-size:12.5px; color: var(--fg-secondary); background: transparent; border:1px solid rgba(255,255,255,0.16); border-radius: var(--r-pill); padding:7px 13px; cursor:pointer; transition: border-color var(--dur-fast), color var(--dur-fast); }
+  .chip:hover { border-color: var(--aira-electric); color: var(--fg-primary); }
+  .chat-foot { display:flex; gap:10px; padding: 13px 16px; border-top:1px solid rgba(255,255,255,0.08); flex:none; }
+  .chat-foot input { flex:1; background: var(--aira-onyx); border:1px solid rgba(255,255,255,0.12); border-radius: var(--r-md); color: var(--fg-primary); font-family:var(--font-sans); font-size:14px; padding: 11px 14px; outline:none; transition: border-color var(--dur-fast); }
+  .chat-foot input:focus { border-color: var(--aira-electric); }
+  .chat-send { flex:none; width:44px; border:0; border-radius: var(--r-md); background: var(--aira-electric); color:#fff; cursor:pointer; display:flex;align-items:center;justify-content:center; transition: background var(--dur-fast); }
+  .chat-send:hover { background: var(--aira-electric-hi); }
+  .chat-send:disabled { opacity:.45; cursor:default; }
+  .chat-send i { width:19px; height:19px; }
+  .typing { display:flex; gap:4px; align-self:flex-start; padding: 14px 16px; background: var(--aira-navy); border:1px solid rgba(255,255,255,0.08); border-radius:14px; border-bottom-left-radius:4px; }
+  .typing span { width:7px;height:7px;border-radius:50%;background:var(--aira-mist); animation: blink 1.2s infinite; }
+  .typing span:nth-child(2){ animation-delay:.2s; } .typing span:nth-child(3){ animation-delay:.4s; }
+  @keyframes blink { 0%,60%,100%{opacity:.22;} 30%{opacity:1;} }
+  .chat-disc { font-size:10px; color: var(--fg-muted); text-align:center; padding: 0 18px 11px; flex:none; letter-spacing:0.01em; }
+  .lead-card { align-self:stretch; background: var(--aira-navy); border:1px solid var(--aira-electric); border-radius: 14px; padding: 16px 17px; box-shadow: 0 0 0 3px rgba(77,142,255,0.12); }
+  .lead-card .lc-h { display:flex; align-items:center; gap:8px; font-family:var(--font-sans); font-weight:var(--w-semibold); font-size:14px; color: var(--fg-primary); margin-bottom:13px; }
+  .lead-card .lc-h i { color: var(--aira-electric); width:18px; height:18px; }
+  .lead-card .lc-row { display:flex; justify-content:space-between; gap:14px; font-size:13px; padding:6px 0; border-top:1px solid rgba(255,255,255,0.07); }
+  .lead-card .lc-row:first-of-type { border-top:0; }
+  .lead-card .lc-row span { color: var(--aira-mist); }
+  .lead-card .lc-row b { color: var(--fg-secondary); font-weight:var(--w-medium); text-align:right; }
+  .lead-card .aira-cta { width:100%; justify-content:center; margin-top:15px; font-size:14px; padding:11px 18px; }
+  @media (max-width: 520px){ .chat-panel { right: 12px; left: 12px; width:auto; bottom: 86px; } .chat-fab{ right:16px; bottom:16px; } }
+</style>
+</head>
+<body>
+
+<!-- ============ HEADER ============ -->
+<header class="nav" id="nav">
+  <div class="wrap nav-inner">
+    <a class="logo" href="#top" aria-label="AIRA Academy">
+      <svg width="34" height="40" viewBox="0 0 34 40" fill="none" aria-hidden="true">
+        <circle cx="17" cy="4.4" r="4.4" fill="#4d8eff"/>
+        <path d="M17 11 L3 38 L17 38 Z" fill="#22324e"/>
+        <path d="M17 11 L17 38 L31 38 Z" fill="#3f6cb0"/>
+        <path d="M17 11 L17 27 L26 30 Z" fill="#4d8eff"/>
+        <path d="M17 11 L11 24 L17 27 Z" fill="#7eaaff"/>
+      </svg>
+      <span class="word">AIRA<small>AI&nbsp;REINVENTION&nbsp;ACADEMY</small></span>
+    </a>
+    <div class="nav-right">
+      <nav class="nav-links">
+        <a href="#empresas">Empresas</a>
+        <a href="#programas">Programas</a>
+        <a href="#metodologia">Metodología</a>
+        <a href="#casos">Casos</a>
+        <a href="#fundadoras">Nosotras</a>
+      </nav>
+      <a class="aira-cta nav-cta" href="https://nas.com/aira-3/forms/upskilling-corporativo-en-ia-con-aira-academy" target="_blank" rel="noopener">Agenda una conversación <i data-lucide="arrow-right" stroke-width="1.5" style="width:17px;height:17px"></i></a>
+      <button class="burger" id="burger" aria-label="Menú"><i data-lucide="menu" stroke-width="1.5" style="width:24px;height:24px"></i></button>
+    </div>
+  </div>
+</header>
+<div class="m-menu" id="mmenu">
+  <a href="#empresas">Empresas</a>
+  <a href="#programas">Programas</a>
+  <a href="#metodologia">Metodología</a>
+  <a href="#casos">Casos</a>
+  <a href="#fundadoras">Nosotras</a>
+  <a class="aira-cta" href="https://nas.com/aira-3/forms/upskilling-corporativo-en-ia-con-aira-academy" target="_blank" rel="noopener">Agenda una conversación →</a>
+</div>
+
+<!-- ============ HERO ============ -->
+<main id="top">
+<section class="hero" data-screen-label="Hero">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <div class="reveal in">
+        <span class="eyebrow">El ecosistema de IA aplicada · Guayaquil</span>
+      </div>
+      <h1 class="reveal in d1">Convertimos profesionales y equipos en <em>creadores del futuro</em> con IA.</h1>
+      <p class="lead reveal in d2">No se trata de la herramienta, sino del criterio para usarla. Te formamos con 80% de práctica, sobre retos reales de tu propia organización, hasta que la inteligencia artificial deje de intimidarte y empiece a potenciarte.</p>
+      <div class="hero-ctas reveal in d3">
+        <a class="aira-cta" href="https://nas.com/aira-3/forms/upskilling-corporativo-en-ia-con-aira-academy" target="_blank" rel="noopener">Agenda una conversación <i data-lucide="arrow-right" stroke-width="1.5" style="width:18px;height:18px"></i></a>
+        <a class="aira-cta-ghost" href="#ecosistema">Conoce el ecosistema</a>
+      </div>
+      <div class="hero-stats reveal in d4">
+        <div class="hstat">
+          <div class="num"><span class="count" data-to="600">0</span>+</div>
+          <div class="lab">Profesionales<br/>formados</div>
+        </div>
+        <div class="hstat">
+          <div class="num gold"><span class="count" data-to="40">0</span>+</div>
+          <div class="lab">Talleres<br/>en un año</div>
+        </div>
+        <div class="hstat">
+          <div class="num"><span class="count" data-to="80">0</span>%</div>
+          <div class="lab">Aprendizaje<br/>práctico</div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-visual reveal in d2">
+      <svg class="beacon-float" width="78" height="92" viewBox="0 0 34 40" fill="none" aria-hidden="true">
+        <circle cx="17" cy="4.4" r="4.4" fill="#4d8eff"/>
+        <path d="M17 11 L3 38 L17 38 Z" fill="#22324e"/>
+        <path d="M17 11 L17 38 L31 38 Z" fill="#3f6cb0"/>
+        <path d="M17 11 L17 27 L26 30 Z" fill="#4d8eff"/>
+        <path d="M17 11 L11 24 L17 27 Z" fill="#7eaaff"/>
+      </svg>
+      <image-slot id="hero-photo" shape="rounded" radius="14" placeholder="Arrastra una foto de taller AIRA"></image-slot>
+      <div class="duo"></div>
+      <div class="frame"></div>
+      <div class="hero-badge">
+        <span class="dot"></span>
+        <span><b>AI no te reemplaza, te potencia.</b> Aprendizaje presencial sobre casos reales.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CLIENTS ============ -->
+<section class="clients reveal" aria-label="Clientes" data-screen-label="Clientes">
+  <div class="wrap">
+    <p class="cap">Empresas que ya forman a sus equipos con AIRA</p>
+    <div class="clients-grid">
+      <div class="client">Claro</div>
+      <div class="client">Transoceánica</div>
+      <div class="client">Agripac</div>
+      <div class="client">Ecuaprimas</div>
+      <div class="client">Pharmayala</div>
+      <div class="client">Motorplan</div>
+      <div class="client">Cresio</div>
+      <div class="client">Agritop</div>
+      <div class="client">Conalba</div>
+      <div class="client">Liris</div>
+      <div class="client">REF</div>
+      <div class="client">Ghou</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ECOSISTEMA (light) ============ -->
+<section class="sec sec-paper" id="empresas" data-screen-label="Empresas">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="eyebrow-row"><span class="tick"></span><span class="eyebrow">Para empresas</span></div>
+      <h2 class="sec-head">Formación en IA hecha a la medida de tu organización.</h2>
+      <p class="sec-sub">Acompañamos a comités de dirección, mandos medios y áreas completas para que ejecuten su estrategia de IA con criterio —no solo la discutan en una reunión más.</p>
+    </div>
+    <div class="eco-solo">
+      <div class="eco-figure-lg reveal d1"><image-slot id="eco-empresas" shape="rounded" radius="14" placeholder="Foto: taller corporativo AIRA"></image-slot></div>
+      <div class="eco-copy reveal d2">
+        <ul>
+          <li><i data-lucide="check" stroke-width="1.5" style="width:20px;height:20px"></i> <span><b>Programas in-company</b> diseñados sobre tu operación y tus retos reales.</span></li>
+          <li><i data-lucide="check" stroke-width="1.5" style="width:20px;height:20px"></i> <span><b>Tres niveles</b> según la madurez del equipo: Starter, Growth y Transformation.</span></li>
+          <li><i data-lucide="check" stroke-width="1.5" style="width:20px;height:20px"></i> <span><b>Resultados aplicables</b> desde la primera sesión, con 80% de práctica.</span></li>
+        </ul>
+        <a class="eco-tag b-link" href="#programas">Ver programas corporativos <i data-lucide="arrow-right" stroke-width="1.5" style="width:16px;height:16px"></i></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROGRAMAS ============ -->
+<section class="sec" id="programas" data-screen-label="Programas">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="eyebrow-row"><span class="tick"></span><span class="eyebrow">Programas corporativos</span></div>
+      <h2 class="sec-head">Tres niveles. Un mismo destino: equipos que lideran con IA.</h2>
+      <p class="sec-sub">Cada programa parte del punto de madurez real de tu organización y la lleva al siguiente. Empieza donde estás; avanza hasta donde decidas.</p>
+    </div>
+    <div class="prog-grid">
+      <article class="prog-card reveal d1">
+        <div class="prog-top"><span class="prog-step">01</span></div>
+        <h3>Starter IA</h3>
+        <div class="prog-for">Para equipos que recién empiezan</div>
+        <p>Despierta el criterio digital del equipo y derriba el miedo a la herramienta. La base común para que todos hablen el mismo idioma.</p>
+        <ul class="prog-list">
+          <li><i data-lucide="check" stroke-width="1.5" style="width:16px;height:16px"></i> Fundamentos y mindset de IA aplicada</li>
+          <li><i data-lucide="check" stroke-width="1.5" style="width:16px;height:16px"></i> Primeros casos de uso por rol</li>
+          <li><i data-lucide="check" stroke-width="1.5" style="width:16px;height:16px"></i> Buenas prácticas y criterio de uso</li>
+        </ul>
+        <a class="prog-foot" href="https://nas.com/aira-3/forms/upskilling-corporativo-en-ia-con-aira-academy" target="_blank" rel="noopener">Conversar sobre este nivel <i data-lucide="arrow-right" stroke-width="1.5" style="width:16px;height:16px"></i></a>
+      </article>
+      <article class="prog-card feat reveal d2">
+        <div class="prog-top"><span class="prog-step">02</span><span class="prog-pill">Más solicitado</span></div>
+        <h3>Growth IA</h3>
+        <div class="prog-for">Para mandos medios y áreas</div>
+        <p>Convierte la práctica en resultados medibles. Cada participante trabaja sobre un reto real de su área y se lleva soluciones que ya funcionan.</p>
+        <ul class="prog-list">
+          <li><i data-lucide="check" stroke-width="1.5" style="width:16px;height:16px"></i> Casos y automatizaciones por área</li>
+          <li><i data-lucide="check" stroke-width="1.5" style="width:16px;height:16px"></i> Diseño de agentes y flujos de trabajo</li>
+          <li><i data-lucide="check" stroke-width="1.5" style="width:16px;height:16px"></i> Métricas de impacto y adopción</li>
+        </ul>
+        <a class="prog-foot" href="https://nas.com/aira-3/forms/upskilling-corporativo-en-ia-con-aira-academy" target="_blank" rel="noopener">Conversar sobre este nivel <i data-lucide="arrow-right" stroke-width="1.5" style="width:16px;height:16px"></i></a>
+      </article>
+      <article class="prog-card reveal d3">
+        <div class="prog-top"><span class="prog-step">03</span></div>
+        <h3>Transformation IA</h3>
+        <div class="prog-for">Para comités de dirección</div>
+        <p>Lidera la transformación desde el C-level. Estrategia, gobernanza y una hoja de ruta de IA que la organización puede ejecutar de verdad.</p>
+        <ul class="prog-list">
+          <li><i data-lucide="check" stroke-width="1.5" style="width:16px;height:16px"></i> Estrategia y visión de IA del negocio</li>
+          <li><i data-lucide="check" stroke-width="1.5" style="width:16px;height:16px"></i> Gobernanza, riesgos y ética</li>
+          <li><i data-lucide="check" stroke-width="1.5" style="width:16px;height:16px"></i> Roadmap de adopción a 12 meses</li>
+        </ul>
+        <a class="prog-foot" href="https://nas.com/aira-3/forms/upskilling-corporativo-en-ia-con-aira-academy" target="_blank" rel="noopener">Conversar sobre este nivel <i data-lucide="arrow-right" stroke-width="1.5" style="width:16px;height:16px"></i></a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ METODOLOGÍA ============ -->
+<section class="sec method" id="metodologia" data-screen-label="Metodologia">
+  <div class="wrap method-grid">
+    <div class="reveal">
+      <div class="eyebrow-row"><span class="tick" style="background:var(--aira-gold)"></span><span class="eyebrow gold">Metodología</span></div>
+      <div class="method-big"><span class="count" data-to="80">0</span>%<small>de práctica, real</small></div>
+      <p class="method-quote">“Nadie aprende a nadar leyendo sobre el agua. En AIRA se aprende haciendo.”</p>
+    </div>
+    <div class="method-steps reveal d1">
+      <div class="mstep">
+        <span class="mn">01</span>
+        <div><h4>Partimos de tu reto real</h4><p>No usamos ejemplos genéricos. Cada participante trae un desafío concreto de su propia empresa y trabaja sobre él durante todo el programa.</p></div>
+      </div>
+      <div class="mstep">
+        <span class="mn">02</span>
+        <div><h4>Aprender haciendo</h4><p>80% práctica guiada. Se construye, se prueba y se corrige en clase, con acompañamiento experto en cada paso.</p></div>
+      </div>
+      <div class="mstep">
+        <span class="mn">03</span>
+        <div><h4>Casos reales, no teoría</h4><p>Estudiamos lo que ya funciona en empresas líderes y lo adaptamos a tu contexto, tu sector y tus equipos.</p></div>
+      </div>
+      <div class="mstep">
+        <span class="mn">04</span>
+        <div><h4>Te llevas resultados, no apuntes</h4><p>Al cerrar el programa, los participantes salen con soluciones aplicables y un criterio nuevo para decidir con IA.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CASOS ============ -->
+<section class="sec" id="casos" data-screen-label="Casos">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="eyebrow-row"><span class="tick"></span><span class="eyebrow">Casos y resultados</span></div>
+      <h2 class="sec-head">Lo que pasa cuando los líderes se forman de verdad.</h2>
+    </div>
+    <div class="cases-grid">
+      <article class="case-hero reveal d1">
+        <image-slot id="case-ref" shape="rounded" radius="14" placeholder="Foto: programa REF"></image-slot>
+        <div class="scrim"></div>
+        <div class="ct">
+          <span class="case-tag">Caso insignia · REF</span>
+          <div class="cn"><span class="count" data-to="180">0</span></div>
+          <h3>CEOs formados en IA aplicada</h3>
+          <p>Junto a REF formamos a 180 CEOs de las empresas más importantes del país, llevando la conversación de IA al nivel donde realmente se toman las decisiones.</p>
+        </div>
+      </article>
+      <div class="case-side">
+        <div class="case-mini reveal d2">
+          <div class="cm-num">12</div>
+          <div class="cm-lab">empresas líderes ya forman a sus equipos con AIRA, desde banca y consumo hasta agro e industria.</div>
+        </div>
+        <div class="case-mini soon reveal d3">
+          <span class="pill">Próximamente</span>
+          <p>Estamos documentando los próximos casos de impacto. Este espacio crece con cada cohorte.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FUNDADORAS (light) ============ -->
+<section class="sec sec-paper" id="fundadoras" data-screen-label="Fundadoras">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="eyebrow-row"><span class="tick"></span><span class="eyebrow">Sobre nosotras</span></div>
+      <h2 class="sec-head">Dos trayectorias, un mismo propósito.</h2>
+    </div>
+    <div class="found-grid">
+      <div class="found-photos reveal d1">
+        <figure>
+          <image-slot id="found-silvana" shape="rounded" radius="8" placeholder="Foto Silvana"></image-slot>
+          <figcaption><div class="fname">Silvana Montalvo</div><div class="frole">Cofundadora</div></figcaption>
+        </figure>
+        <figure>
+          <image-slot id="found-sabine" shape="rounded" radius="8" placeholder="Foto Sabine"></image-slot>
+          <figcaption><div class="fname">Sabine Meinlschmidt</div><div class="frole">Cofundadora</div></figcaption>
+        </figure>
+      </div>
+      <div class="found-body reveal d2">
+        <p class="lead-q">“Creamos AIRA para que nadie tenga que elegir entre su experiencia y el futuro. La inteligencia artificial debía sumar, no excluir.”</p>
+        <p>Silvana Montalvo y Sabine Meinlschmidt fundaron AIRA Academy con una convicción compartida: la inteligencia artificial no es un privilegio técnico, es una capacidad de liderazgo que cualquier profesional puede desarrollar con el acompañamiento correcto.</p>
+        <p>Desde Guayaquil construyeron un ecosistema que ya ha formado a más de 600 profesionales —desde comités de dirección hasta equipos completos de empresas líderes— bajo una sola idea: la ventaja no está en la herramienta, sino en saber qué preguntarle.</p>
+        <div class="found-sign"><span class="ln"></span><span>Silvana &amp; Sabine — Cofundadoras de AIRA Academy</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CIERRE ============ -->
+<section class="sec closer" data-screen-label="Cierre">
+  <div class="wrap">
+    <div class="reveal">
+      <span class="eyebrow">Demos el primer paso</span>
+      <h2 style="margin-top:18px">Hablemos de tu reinvención con IA.</h2>
+      <p>Una conversación breve para entender tu punto de partida y diseñar el camino. Sin compromiso, sin tecnicismos.</p>
+      <a class="aira-cta" href="https://nas.com/aira-3/forms/upskilling-corporativo-en-ia-con-aira-academy" target="_blank" rel="noopener">Agenda una conversación <i data-lucide="arrow-right" stroke-width="1.5" style="width:19px;height:19px"></i></a>
+      <p class="micro">Respondemos en menos de 48 horas hábiles.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="ft" data-screen-label="Footer">
+  <div class="wrap">
+    <div class="ft-grid">
+      <div class="ft-brand">
+        <a class="logo" href="#top" aria-label="AIRA Academy">
+          <svg width="32" height="38" viewBox="0 0 34 40" fill="none" aria-hidden="true">
+            <circle cx="17" cy="4.4" r="4.4" fill="#4d8eff"/>
+            <path d="M17 11 L3 38 L17 38 Z" fill="#22324e"/>
+            <path d="M17 11 L17 38 L31 38 Z" fill="#3f6cb0"/>
+            <path d="M17 11 L17 27 L26 30 Z" fill="#4d8eff"/>
+            <path d="M17 11 L11 24 L17 27 Z" fill="#7eaaff"/>
+          </svg>
+          <span class="word">AIRA<small>AI&nbsp;REINVENTION&nbsp;ACADEMY</small></span>
+        </a>
+        <p>El ecosistema de formación en inteligencia artificial aplicada para hispanohablantes. Más de 600 profesionales formados desde Guayaquil, Ecuador.</p>
+      </div>
+      <div class="ft-col">
+        <h5>Programas</h5>
+        <a href="#programas">Starter IA</a>
+        <a href="#programas">Growth IA</a>
+        <a href="#programas">Transformation IA</a>
+        <a href="#casos">Casos</a>
+      </div>
+      <div class="ft-col">
+        <h5>Compañía</h5>
+        <a href="#fundadoras">Nosotras</a>
+        <a href="#metodologia">Metodología</a>
+        <a href="https://nas.com/aira-3/forms/upskilling-corporativo-en-ia-con-aira-academy" target="_blank" rel="noopener">Agenda una conversación</a>
+      </div>
+      <div class="ft-col">
+        <h5>Contacto</h5>
+        <a href="https://instagram.com/somosaira" target="_blank" rel="noopener">Instagram · @somosaira</a>
+        <a href="https://www.linkedin.com/company/aira-ai-academy" target="_blank" rel="noopener">LinkedIn · AIRA AI Academy</a>
+        <span>Guayaquil · Ecuador</span>
+      </div>
+    </div>
+    <div class="ft-bottom">
+      <span>© 2026 AIRA Academy · AI Reinvention Academy</span>
+      <span class="ft-promise">AI no te reemplaza, te potencia.</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ============ CHATBOT ============ -->
+<button class="chat-fab" id="chatFab" aria-label="Abrir asistente AIRA">
+  <i data-lucide="message-circle" stroke-width="1.5" class="chat-ic"></i>
+  <i data-lucide="x" stroke-width="1.75" class="x-ic"></i>
+</button>
+<div class="chat-panel" id="chatPanel" role="dialog" aria-label="Asistente AIRA">
+  <div class="chat-head">
+    <svg width="28" height="33" viewBox="0 0 34 40" fill="none" aria-hidden="true">
+      <circle cx="17" cy="4.4" r="4.4" fill="#4d8eff"/>
+      <path d="M17 11 L3 38 L17 38 Z" fill="#22324e"/>
+      <path d="M17 11 L17 38 L31 38 Z" fill="#3f6cb0"/>
+      <path d="M17 11 L17 27 L26 30 Z" fill="#4d8eff"/>
+      <path d="M17 11 L11 24 L17 27 Z" fill="#7eaaff"/>
+    </svg>
+    <div>
+      <div class="ttl">Asistente AIRA</div>
+      <div class="st"><span class="live"></span> Resuelve dudas sobre programas</div>
+    </div>
+  </div>
+  <div class="chat-body" id="chatBody"></div>
+  <div class="chat-chips" id="chatChips">
+    <button class="chip">Quiero formar a mi equipo</button>
+    <button class="chip">¿Cómo usan la IA otras empresas?</button>
+    <button class="chip">Cuéntame sobre los programas</button>
+  </div>
+  <div class="chat-foot">
+    <input id="chatInput" type="text" placeholder="Escribe tu pregunta…" autocomplete="off" />
+    <button class="chat-send" id="chatSend" aria-label="Enviar"><i data-lucide="arrow-up" stroke-width="2"></i></button>
+  </div>
+  <div class="chat-disc">Asistente automatizado · Para detalles, agenda una conversación.</div>
+</div>
+
+<template id="__bundler_thumbnail">
+  <svg viewBox="0 0 34 40" xmlns="http://www.w3.org/2000/svg">
+    <rect width="34" height="40" fill="#0a0d12"/>
+    <circle cx="17" cy="9" r="3" fill="#4d8eff"/>
+    <path d="M17 14 L7 31 L17 31 Z" fill="#22324e"/>
+    <path d="M17 14 L17 31 L27 31 Z" fill="#3f6cb0"/>
+    <path d="M17 14 L17 25 L23 27 Z" fill="#4d8eff"/>
+  </svg>
+</template>
+
+<script>
+  // icons
+  if (window.lucide) lucide.createIcons();
+
+  // sticky header border
+  const nav = document.getElementById('nav');
+  const onScroll = () => { nav.classList.toggle('scrolled', window.scrollY > 12); };
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  // mobile menu
+  const burger = document.getElementById('burger');
+  const mmenu = document.getElementById('mmenu');
+  burger.addEventListener('click', () => mmenu.classList.toggle('open'));
+  mmenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => mmenu.classList.remove('open')));
+
+  // scroll reveals
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+  document.querySelectorAll('.reveal:not(.in)').forEach(el => io.observe(el));
+
+  // animated counters
+  const animateCount = (el) => {
+    const to = parseInt(el.dataset.to, 10);
+    const dur = 1500;
+    const start = performance.now();
+    const step = (now) => {
+      const p = Math.min((now - start) / dur, 1);
+      const eased = 1 - Math.pow(1 - p, 3);
+      el.textContent = Math.round(to * eased).toString();
+      if (p < 1) requestAnimationFrame(step);
+      else el.textContent = to.toString();
+    };
+    requestAnimationFrame(step);
+  };
+  const countIO = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { animateCount(e.target); countIO.unobserve(e.target); } });
+  }, { threshold: 0.6 });
+  document.querySelectorAll('.count').forEach(el => countIO.observe(el));
+</script>
+
+<script src="widget-produccion.js"></script>
+</body>
+</html>

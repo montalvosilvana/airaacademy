@@ -1,0 +1,8 @@
+{
+  "name": "aira-asistente",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Backend del asistente conversacional Aira (AIRA Academy) — proxy a la API de Claude.",
+  "engines": { "node": ">=18" }
+}
